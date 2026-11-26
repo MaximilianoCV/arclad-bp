@@ -768,7 +768,7 @@ function lcz(){const L=misCz().map(x=>{const O=oppsO(x.cli);return {x,O,pn:O.fil
   .sort((a,b)=>b.sp-a.sp||b.ns-a.ns||b.pn-a.pn||String(a.x.nombre).localeCompare(b.x.nombre));
  const a=czAv(L.map(z=>z.x)),s=czSt(L.map(z=>z.x)),pc=misPC();
  const ch=(k,t)=>`<span class="chip" style="${czF===k?'background:var(--teal);color:#fff':''}" onclick="czF='${k}';pinta()">${t}</span>`;
- let h=`<div style="margin-bottom:8px">${ch('pend','Pendientes · '+(a.n-a.ok))}${ch('star','★ 80/20 · '+(s.n-s.ok))}${ch('pc','Por completar · '+pc.length)}${ch('todas','Todas · '+a.n)}</div>`;
+ let h=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${ch('pend','Pendientes · '+(a.n-a.ok))}${ch('star','★ 80/20 · '+(s.n-s.ok))}${ch('pc','Por completar · '+pc.length)}${ch('todas','Todas · '+a.n)}</div>`;
  if(czF==='pc')return h+(pc.map(v=>`<div class="crd" style="cursor:pointer" onclick='abrePC("${jq(v.cli)}","${jq(v.cat)}")'><div class="n">${star(v.cli,v.cat)?ST+' ':''}${esc(nom(v.cli))} · ${esc(v.cat)}</div>
   <div class="m">Marcado Aplica el ${fd(v.ts.slice(0,10))} · toca para completar (¿hoy lo compra? y visita)</div></div>`).join('')||'<div class="empty">Nada por completar 👍</div>');
  const F=czF==='pend'?L.filter(z=>z.pn):czF==='star'?L.filter(z=>z.sp):L;
